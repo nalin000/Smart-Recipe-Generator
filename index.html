@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Recipe Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <!--
+        Smart Recipe Generator
+        A mobile‑friendly web application that helps you find recipes based on the
+        ingredients you have on hand. Users can type ingredients manually or choose
+        from a list, specify dietary preferences, and even upload a photo of their
+        pantry. The app will suggest matching recipes, display detailed cooking
+        instructions, nutritional information and allow you to rate and save your
+        favourites. Built for the technical assessment described in the attached
+        PDF, the project emphasises clean code, error handling and a pleasant user
+        experience on both mobile and desktop.
+    -->
+</head>
+<body>
+    <header class="header">
+        <h1>Smart Recipe Generator</h1>
+        <nav class="nav">
+            <button id="homeBtn" class="nav-btn active" aria-label="Home">Home</button>
+            <button id="favoritesBtn" class="nav-btn" aria-label="Favorites">Favorites</button>
+        </nav>
+    </header>
+
+    <main id="mainContent">
+        <!-- Hero section -->
+        <section class="hero" id="heroSection">
+            <img src="assets/hero.png" alt="Abstract cooking art" class="hero-image">
+            <div class="hero-text">
+                <h2>Cook Smarter, Not Harder</h2>
+                <p>Discover delicious recipes tailored to the ingredients you have and
+                    your dietary needs. Let’s turn your pantry into a feast!</p>
+                <button id="getStartedBtn" class="primary-btn">Get Started</button>
+            </div>
+        </section>
+
+        <!-- Ingredient input section -->
+        <section id="inputSection" class="hidden input-section">
+            <h2>Select Your Ingredients</h2>
+            <p>Add ingredients you have. Type to search or pick from the list.</p>
+            <div class="ingredient-controls">
+                <input type="text" id="ingredientInput" placeholder="Type an ingredient" aria-label="Type an ingredient">
+                <button id="addIngredientBtn" class="secondary-btn">Add</button>
+            </div>
+            <div class="ingredient-list" id="selectedIngredients" aria-live="polite"></div>
+            <div class="all-ingredients" id="allIngredients"></div>
+
+            <div class="preferences">
+                <h3>Dietary Preferences</h3>
+                <div class="pref-options">
+                    <label><input type="checkbox" value="Vegetarian"> Vegetarian</label>
+                    <label><input type="checkbox" value="Vegan"> Vegan</label>
+                    <label><input type="checkbox" value="Gluten-Free"> Gluten‑Free</label>
+                    <label><input type="checkbox" value="Dairy-Free"> Dairy‑Free</label>
+                </div>
+            </div>
+
+            <div class="upload-section">
+                <h3>Or upload a photo of your ingredients</h3>
+                <input type="file" id="imageUpload" accept="image/*" aria-label="Upload image of your ingredients">
+                <div id="previewContainer" class="preview-container"></div>
+            </div>
+
+            <button id="generateBtn" class="primary-btn generate-btn">Generate Recipes</button>
+            <div id="loadingSpinner" class="loading hidden" aria-live="polite">Generating recipes...</div>
+        </section>
+
+        <!-- Results section -->
+        <section id="resultsSection" class="hidden results-section">
+            <div class="filters">
+                <h3>Filters</h3>
+                <div class="filter-group">
+                    <label for="difficultyFilter">Difficulty:</label>
+                    <select id="difficultyFilter">
+                        <option value="">All</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="timeFilter">Max cooking time (minutes):</label>
+                    <input type="number" id="timeFilter" min="0" step="5" placeholder="e.g. 30">
+                </div>
+            </div>
+            <div id="recipeResults" class="recipe-results" aria-live="polite"></div>
+        </section>
+
+        <!-- Favorites section -->
+        <section id="favoritesSection" class="hidden favorites-section">
+            <h2>Your Favorites</h2>
+            <p id="noFavoritesMsg">You haven't saved any recipes yet.</p>
+            <div id="favoriteList" class="favorite-list"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; <span id="year"></span> Smart Recipe Generator. Built with ❤️ for the technical assessment.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
